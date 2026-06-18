@@ -1,0 +1,981 @@
+[2026-06-08 06:17:45] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 06:17:45] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-08 06:17:45] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-08 06:17:45] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-08 06:17:48] | INFO     | cef9ec56 | rbac-system.middleware | --> GET /docs
+[2026-06-08 06:17:48] | INFO     | cef9ec56 | rbac-system.middleware | <-- GET /docs 200 0.0025s
+[2026-06-08 06:17:48] | INFO     | 229a88f5 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 06:17:48] | INFO     | 229a88f5 | rbac-system.middleware | <-- GET /openapi.json 200 0.0642s
+[2026-06-08 06:22:37] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-08 06:22:39] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 06:22:39] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-08 06:22:39] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-08 06:22:39] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-08 06:22:52] | INFO     | 934c06aa | rbac-system.middleware | --> GET /docs
+[2026-06-08 06:22:52] | INFO     | 934c06aa | rbac-system.middleware | <-- GET /docs 200 0.0023s
+[2026-06-08 06:22:53] | INFO     | 896e76ad | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 06:22:53] | INFO     | 896e76ad | rbac-system.middleware | <-- GET /openapi.json 200 0.0557s
+[2026-06-08 06:23:19] | INFO     | 10bf0445 | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 06:23:19] | INFO     | -        | rbac-system | 新用户注册：ytyut (ID: 2)
+[2026-06-08 06:23:19] | INFO     | 10bf0445 | rbac-system.middleware | <-- POST /yun/v1/register 201 0.0387s
+[2026-06-08 06:23:22] | INFO     | 768487df | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 06:23:22] | ERROR    | 768487df | rbac-system.middleware | !!! POST /yun/v1/register 0.0178s | UnboundLocalError: cannot access local variable 'root_logger' where it is not associated with a value
+[2026-06-08 06:23:22] | ERROR    | 768487df | rbac-system.middleware | Traceback:
+Traceback (most recent call last):
+  File "/app/core/middleware.py", line 28, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/usr/local/lib/python3.11/site-packages/sentry_sdk/integrations/starlette.py", line 352, in _sentry_exceptionmiddleware_call
+    await old_call(self, scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/sentry_sdk/integrations/starlette.py", line 175, in _create_span_call
+    return await old_call(app, scope, receive, send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/sentry_sdk/integrations/starlette.py", line 175, in _create_span_call
+    return await old_call(app, scope, receive, send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sentry_sdk/integrations/fastapi.py", line 155, in _sentry_app
+    return await old_app(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/routers/auth_router.py", line 17, in register
+    user = await service.register(session, user_in.username, user_in.password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/service/user_service.py", line 16, in register
+    root_logger.error(f"用户名已存在：{username}")
+    ^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'root_logger' where it is not associated with a value
+
+[2026-06-08 06:28:54] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-08 06:28:56] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 06:28:56] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-08 06:28:56] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-08 06:28:56] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-08 06:29:15] | INFO     | 445fbf19 | rbac-system.middleware | --> GET /docs
+[2026-06-08 06:29:15] | INFO     | 445fbf19 | rbac-system.middleware | <-- GET /docs 200 0.0023s
+[2026-06-08 06:29:15] | INFO     | 0f530ef4 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 06:29:15] | INFO     | 0f530ef4 | rbac-system.middleware | <-- GET /openapi.json 200 0.0652s
+[2026-06-08 06:29:26] | INFO     | d7a21270 | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 06:29:26] | INFO     | -        | rbac-system | 新用户注册：gdgsg (ID: 2)
+[2026-06-08 06:29:26] | INFO     | d7a21270 | rbac-system.middleware | <-- POST /yun/v1/register 201 0.0352s
+[2026-06-08 06:29:29] | INFO     | 3d29e8e8 | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 06:29:29] | ERROR    | -        | rbac-system | 用户名已存在：gdgsg
+[2026-06-08 06:29:29] | INFO     | 3d29e8e8 | rbac-system.middleware | <-- POST /yun/v1/register 400 0.0200s
+[2026-06-08 07:38:10] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-08 07:38:13] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 07:38:13] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-08 07:38:13] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-08 07:38:13] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-08 07:40:21] | INFO     | e95ec7aa | rbac-system.middleware | --> GET /docs
+[2026-06-08 07:40:21] | INFO     | e95ec7aa | rbac-system.middleware | <-- GET /docs 200 0.0026s
+[2026-06-08 07:40:21] | INFO     | eee38ce2 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 07:40:21] | INFO     | eee38ce2 | rbac-system.middleware | <-- GET /openapi.json 200 0.0662s
+[2026-06-08 07:40:33] | INFO     | 1924a791 | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 07:40:33] | INFO     | -        | rbac-system | 新用户注册：ffff (ID: 2)
+[2026-06-08 07:40:33] | INFO     | 1924a791 | rbac-system.middleware | <-- POST /yun/v1/register 201 0.0468s
+[2026-06-08 07:40:37] | INFO     | 0b14cd31 | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 07:40:37] | ERROR    | -        | rbac-system | 用户名已存在：ffff
+[2026-06-08 07:40:37] | INFO     | 0b14cd31 | rbac-system.middleware | <-- POST /yun/v1/register 400 0.1052s
+[2026-06-08 08:51:40] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-08 08:51:42] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 08:51:42] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-08 08:51:42] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-08 08:51:42] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-08 08:51:46] | INFO     | 10c6e99e | rbac-system.middleware | --> GET /docs
+[2026-06-08 08:51:46] | INFO     | 10c6e99e | rbac-system.middleware | <-- GET /docs 200 0.0028s
+[2026-06-08 08:51:46] | INFO     | dd3d0536 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 08:51:46] | INFO     | dd3d0536 | rbac-system.middleware | <-- GET /openapi.json 200 0.0511s
+[2026-06-08 08:52:12] | INFO     | 23bfd60f | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 08:52:12] | INFO     | -        | rbac-system | 新用户注册：ddd (ID: 2)
+[2026-06-08 08:52:12] | INFO     | 23bfd60f | rbac-system.middleware | <-- POST /yun/v1/register 201 0.0373s
+[2026-06-08 08:52:17] | INFO     | 038d2e13 | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 08:52:17] | ERROR    | -        | rbac-system | 用户名已存在：ddd
+[2026-06-08 08:52:17] | INFO     | 038d2e13 | rbac-system.middleware | <-- POST /yun/v1/register 400 0.0254s
+[2026-06-08 08:57:22] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-08 08:57:24] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 08:57:24] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-08 08:57:24] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-08 08:57:24] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-08 08:58:04] | INFO     | 46eb5e13 | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 08:58:04] | INFO     | -        | rbac-system | 新用户注册：ddd (ID: 2)
+[2026-06-08 08:58:04] | INFO     | 46eb5e13 | rbac-system.middleware | <-- POST /yun/v1/register 201 0.0326s
+[2026-06-08 08:58:20] | INFO     | 035d6c7a | rbac-system.middleware | --> GET /docs
+[2026-06-08 08:58:20] | INFO     | 035d6c7a | rbac-system.middleware | <-- GET /docs 200 0.0029s
+[2026-06-08 08:58:20] | INFO     | 41c0aa98 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 08:58:20] | INFO     | 41c0aa98 | rbac-system.middleware | <-- GET /openapi.json 200 0.0577s
+[2026-06-08 08:58:31] | INFO     | 9504f203 | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 08:58:31] | INFO     | -        | rbac-system | 新用户注册：ddds (ID: 3)
+[2026-06-08 08:58:31] | INFO     | 9504f203 | rbac-system.middleware | <-- POST /yun/v1/register 201 0.0309s
+[2026-06-08 08:58:35] | INFO     | 93ae54ab | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 08:58:35] | ERROR    | -        | rbac-system | 用户名已存在：ddds
+[2026-06-08 08:58:35] | INFO     | 93ae54ab | rbac-system.middleware | <-- POST /yun/v1/register 400 0.1040s
+[2026-06-08 09:00:11] | INFO     | 3a4a50ee | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 09:00:11] | ERROR    | -        | rbac-system | 用户名已存在：ddds
+[2026-06-08 09:00:11] | INFO     | 3a4a50ee | rbac-system.middleware | <-- POST /yun/v1/register 400 0.0195s
+[2026-06-08 09:56:43] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-08 09:56:45] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 09:56:48] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 09:56:50] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 09:56:52] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 09:56:54] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 09:56:58] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 09:57:03] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 09:57:11] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 09:57:26] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 09:57:53] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 09:58:47] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 09:59:49] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 10:00:50] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 10:01:07] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 10:01:07] | INFO     | -        | rbac-system | 🌟 RabbitMQ 外部消息系统已启动
+[2026-06-08 10:01:07] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-08 10:01:07] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-08 10:01:07] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-08 10:01:19] | INFO     | 7315a65d | rbac-system.middleware | --> GET /docs
+[2026-06-08 10:01:19] | INFO     | 7315a65d | rbac-system.middleware | <-- GET /docs 200 0.0026s
+[2026-06-08 10:01:20] | INFO     | 1901b53b | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 10:01:20] | INFO     | 1901b53b | rbac-system.middleware | <-- GET /openapi.json 200 0.0716s
+[2026-06-08 10:01:49] | INFO     | f121821d | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 10:01:49] | INFO     | -        | rbac-system | 新用户注册：gfdgd (ID: 2)
+[2026-06-08 10:01:49] | ERROR    | f121821d | rbac-system.middleware | !!! POST /yun/v1/register 0.1257s | AssertionError: ('_AsyncTransportBase._initate_abort() expected non-_STATE_COMPLETED', 4)
+[2026-06-08 10:01:49] | ERROR    | f121821d | rbac-system.middleware | Traceback:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/pika/adapters/utils/io_services_utils.py", line 1177, in _on_socket_writable
+    self._produce()
+  File "/usr/local/lib/python3.11/site-packages/pika/adapters/utils/io_services_utils.py", line 878, in _produce
+    chunk = self._tx_buffers.popleft()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: pop from an empty deque
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/core/middleware.py", line 28, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/usr/local/lib/python3.11/site-packages/sentry_sdk/integrations/starlette.py", line 352, in _sentry_exceptionmiddleware_call
+    await old_call(self, scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/sentry_sdk/integrations/starlette.py", line 175, in _create_span_call
+    return await old_call(app, scope, receive, send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/sentry_sdk/integrations/starlette.py", line 175, in _create_span_call
+    return await old_call(app, scope, receive, send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sentry_sdk/integrations/fastapi.py", line 155, in _sentry_app
+    return await old_app(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/routers/auth_router.py", line 17, in register
+    user = await service.register(session, user_in.username, user_in.password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/service/user_service.py", line 42, in register
+    mq_publisher.publish("user.registered", {
+  File "/app/mq/publisher.py", line 46, in publish
+    channel.basic_publish(
+  File "/usr/local/lib/python3.11/site-packages/pika/adapters/blocking_connection.py", line 2376, in basic_publish
+    self._flush_output()
+  File "/usr/local/lib/python3.11/site-packages/pika/adapters/blocking_connection.py", line 1422, in _flush_output
+    self._connection._flush_output(lambda: self.is_closed, *waiters)
+  File "/usr/local/lib/python3.11/site-packages/pika/adapters/blocking_connection.py", line 542, in _flush_output
+    self._impl.ioloop.poll()
+  File "/usr/local/lib/python3.11/site-packages/pika/adapters/select_connection.py", line 616, in poll
+    self._poller.poll()
+  File "/usr/local/lib/python3.11/site-packages/pika/adapters/select_connection.py", line 1259, in poll
+    self._dispatch_fd_events(fd_event_map)
+  File "/usr/local/lib/python3.11/site-packages/pika/adapters/select_connection.py", line 947, in _dispatch_fd_events
+    handler(fileno, events)
+  File "/usr/local/lib/python3.11/site-packages/pika/adapters/utils/selector_ioloop_adapter.py", line 397, in _on_reader_writer_fd_events
+    callbacks.writer()
+  File "/usr/local/lib/python3.11/site-packages/pika/diagnostic_utils.py", line 62, in log_exception_func_wrap
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pika/adapters/utils/io_services_utils.py", line 1188, in _on_socket_writable
+    self._initiate_abort(error)
+  File "/usr/local/lib/python3.11/site-packages/pika/diagnostic_utils.py", line 62, in log_exception_func_wrap
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pika/adapters/utils/io_services_utils.py", line 971, in _initiate_abort
+    assert self._state != self._STATE_COMPLETED, (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('_AsyncTransportBase._initate_abort() expected non-_STATE_COMPLETED', 4)
+
+[2026-06-08 10:08:09] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-08 10:08:11] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 10:08:11] | INFO     | -        | rbac-system | 🌟 RabbitMQ 外部消息系统已启动
+[2026-06-08 10:08:11] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-08 10:08:11] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-08 10:08:11] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-08 10:08:19] | INFO     | f22e8e25 | rbac-system.middleware | --> GET /docs
+[2026-06-08 10:08:19] | INFO     | f22e8e25 | rbac-system.middleware | <-- GET /docs 200 0.0026s
+[2026-06-08 10:08:19] | INFO     | 1b1790d9 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 10:08:19] | INFO     | 1b1790d9 | rbac-system.middleware | <-- GET /openapi.json 200 0.0555s
+[2026-06-08 10:08:33] | INFO     | 90090061 | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 10:08:33] | INFO     | -        | rbac-system | 新用户注册：fdfg (ID: 2)
+[2026-06-08 10:08:33] | INFO     | 90090061 | rbac-system.middleware | <-- POST /yun/v1/register 201 0.1056s
+[2026-06-08 10:17:06] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-08 10:17:09] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 10:17:09] | INFO     | -        | rbac-system | 🌟 RabbitMQ 外部消息系统已启动
+[2026-06-08 10:17:09] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-08 10:17:09] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-08 10:17:09] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-08 10:17:41] | INFO     | 592aa0b1 | rbac-system.middleware | --> GET /docs
+[2026-06-08 10:17:41] | INFO     | 592aa0b1 | rbac-system.middleware | <-- GET /docs 200 0.0027s
+[2026-06-08 10:17:41] | INFO     | f92ac289 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 10:17:41] | INFO     | f92ac289 | rbac-system.middleware | <-- GET /openapi.json 200 0.0520s
+[2026-06-08 10:17:55] | INFO     | 988e4547 | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 10:17:55] | INFO     | -        | rbac-system | 新用户注册：dfasf (ID: 2)
+[2026-06-08 10:17:55] | INFO     | 988e4547 | rbac-system.middleware | <-- POST /yun/v1/register 201 0.0499s
+[2026-06-08 10:18:01] | INFO     | 11124d29 | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 10:18:01] | ERROR    | -        | rbac-system | 用户名已存在：dfasf
+[2026-06-08 10:18:01] | INFO     | 11124d29 | rbac-system.middleware | <-- POST /yun/v1/register 400 0.0246s
+[2026-06-08 10:21:35] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-08 10:21:38] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 10:21:38] | INFO     | -        | rbac-system | 🌟 RabbitMQ 外部消息系统已启动
+[2026-06-08 10:21:38] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-08 10:21:38] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-08 10:21:38] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-08 10:22:02] | INFO     | 72d8668c | rbac-system.middleware | --> GET /docs
+[2026-06-08 10:22:02] | INFO     | 72d8668c | rbac-system.middleware | <-- GET /docs 200 0.0025s
+[2026-06-08 10:22:02] | INFO     | 2abf7e5c | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 10:22:02] | INFO     | 2abf7e5c | rbac-system.middleware | <-- GET /openapi.json 200 0.0521s
+[2026-06-08 10:22:16] | INFO     | c98f8a6c | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 10:22:16] | INFO     | -        | rbac-system | 新用户注册：ghdf (ID: 2)
+[2026-06-08 10:22:16] | INFO     | c98f8a6c | rbac-system.middleware | <-- POST /yun/v1/register 201 0.1441s
+[2026-06-08 10:22:24] | INFO     | 5c94ec14 | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 10:22:24] | ERROR    | -        | rbac-system | 用户名已存在：ghdf
+[2026-06-08 10:22:25] | INFO     | 5c94ec14 | rbac-system.middleware | <-- POST /yun/v1/register 400 0.4991s
+[2026-06-08 10:46:21] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-08 10:46:24] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 10:46:24] | INFO     | -        | rbac-system | 🌟 RabbitMQ 外部消息系统已启动
+[2026-06-08 10:46:24] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-08 10:46:24] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-08 10:46:24] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-08 10:46:28] | INFO     | 4555a665 | rbac-system.middleware | --> GET /docs
+[2026-06-08 10:46:28] | INFO     | 4555a665 | rbac-system.middleware | <-- GET /docs 200 0.0024s
+[2026-06-08 10:46:28] | INFO     | 4c64bf14 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 10:46:28] | INFO     | 4c64bf14 | rbac-system.middleware | <-- GET /openapi.json 200 0.0570s
+[2026-06-08 10:47:18] | INFO     | 2c19c478 | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 10:47:18] | INFO     | -        | rbac-system | 新用户注册：zhangsan (ID: 2)
+[2026-06-08 10:47:18] | INFO     | 2c19c478 | rbac-system.middleware | <-- POST /yun/v1/register 201 0.1513s
+[2026-06-08 10:47:23] | INFO     | 2e8c0d89 | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-08 10:47:23] | ERROR    | -        | rbac-system | 用户名已存在：zhangsan
+[2026-06-08 10:47:23] | INFO     | 2e8c0d89 | rbac-system.middleware | <-- POST /yun/v1/register 400 0.0272s
+[2026-06-08 11:44:00] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-08 11:44:02] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 11:44:02] | INFO     | -        | rbac-system | 🌟 RabbitMQ 外部消息系统已启动
+[2026-06-08 11:44:02] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-08 11:44:02] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-08 11:44:02] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-08 13:32:48] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 13:32:50] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 13:32:52] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 13:32:54] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 13:32:57] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 13:33:00] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 13:33:05] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 13:33:13] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 13:33:27] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 13:33:55] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 13:34:47] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 13:35:01] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 13:35:01] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-08 13:35:01] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-08 13:35:01] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-08 13:35:10] | INFO     | 81d18ef0 | rbac-system.middleware | --> GET /docs
+[2026-06-08 13:35:10] | INFO     | 81d18ef0 | rbac-system.middleware | <-- GET /docs 200 0.0024s
+[2026-06-08 13:35:10] | INFO     | 98994d31 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 13:35:11] | INFO     | 98994d31 | rbac-system.middleware | <-- GET /openapi.json 200 0.0560s
+[2026-06-08 13:43:56] | INFO     | cbf95e54 | rbac-system.middleware | --> POST /yun/v1/token
+[2026-06-08 13:43:56] | INFO     | -        | rbac-system | 用户登录成功：admin
+[2026-06-08 13:43:56] | INFO     | cbf95e54 | rbac-system.middleware | <-- POST /yun/v1/token 200 0.0308s
+[2026-06-08 14:11:01] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-08 14:16:36] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 14:16:38] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 14:16:40] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 14:16:42] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 14:16:44] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 14:16:47] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 14:16:52] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 14:17:00] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 14:17:14] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 14:17:42] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 14:18:35] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 14:19:37] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 14:20:32] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 14:20:32] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-08 14:20:32] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-08 14:20:32] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-08 14:20:39] | INFO     | b66489b5 | rbac-system.middleware | --> GET /docs
+[2026-06-08 14:20:39] | INFO     | b66489b5 | rbac-system.middleware | <-- GET /docs 200 0.0017s
+[2026-06-08 14:20:39] | INFO     | 63fbe500 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 14:20:39] | INFO     | 63fbe500 | rbac-system.middleware | <-- GET /openapi.json 200 0.0657s
+[2026-06-08 14:21:02] | INFO     | 3f3b760f | rbac-system.middleware | --> POST /token
+[2026-06-08 14:21:02] | INFO     | -        | rbac-system | 用户登录成功：admin
+[2026-06-08 14:21:02] | INFO     | 3f3b760f | rbac-system.middleware | <-- POST /token 200 0.0246s
+[2026-06-08 22:32:53] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 22:32:53] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-08 22:32:53] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-08 22:32:53] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-08 22:55:56] | INFO     | 394a07ee | rbac-system.middleware | --> GET /docs
+[2026-06-08 22:55:56] | INFO     | 394a07ee | rbac-system.middleware | <-- GET /docs 200 0.0032s
+[2026-06-08 22:55:56] | INFO     | cad8a6e7 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 22:55:57] | INFO     | cad8a6e7 | rbac-system.middleware | <-- GET /openapi.json 200 0.0783s
+[2026-06-08 23:09:00] | INFO     | 884eb2f1 | rbac-system.middleware | --> GET /docs
+[2026-06-08 23:09:00] | INFO     | 884eb2f1 | rbac-system.middleware | <-- GET /docs 200 0.0024s
+[2026-06-08 23:09:00] | INFO     | 5c942b19 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 23:09:00] | INFO     | 5c942b19 | rbac-system.middleware | <-- GET /openapi.json 200 0.0035s
+[2026-06-08 23:09:57] | INFO     | 897f1d52 | rbac-system.middleware | --> POST /register
+[2026-06-08 23:09:57] | INFO     | -        | rbac-system | 新用户注册：zhangsan (ID: 2)
+[2026-06-08 23:09:57] | INFO     | 897f1d52 | rbac-system.middleware | <-- POST /register 201 0.0447s
+[2026-06-08 23:10:00] | INFO     | dfb6fc89 | rbac-system.middleware | --> POST /register
+[2026-06-08 23:10:00] | ERROR    | -        | rbac-system | 用户名已存在：zhangsan
+[2026-06-08 23:10:00] | INFO     | dfb6fc89 | rbac-system.middleware | <-- POST /register 400 0.0130s
+[2026-06-08 23:10:10] | INFO     | 1ced8833 | rbac-system.middleware | --> GET /users/me
+[2026-06-08 23:10:10] | INFO     | 1ced8833 | rbac-system.middleware | <-- GET /users/me 401 0.0039s
+[2026-06-08 23:10:28] | INFO     | ecfe5835 | rbac-system.middleware | --> GET /users/2
+[2026-06-08 23:10:28] | INFO     | ecfe5835 | rbac-system.middleware | <-- GET /users/2 200 0.0113s
+[2026-06-08 23:10:34] | INFO     | d29c30bf | rbac-system.middleware | --> GET /users/2
+[2026-06-08 23:10:34] | INFO     | d29c30bf | rbac-system.middleware | <-- GET /users/2 200 0.0086s
+[2026-06-08 23:10:39] | INFO     | 8e5cc1fb | rbac-system.middleware | --> GET /users/24
+[2026-06-08 23:10:39] | ERROR    | -        | rbac-system | 用户不存在24
+[2026-06-08 23:10:39] | INFO     | 8e5cc1fb | rbac-system.middleware | <-- GET /users/24 404 0.0110s
+[2026-06-08 23:10:55] | INFO     | 274eeaf2 | rbac-system.middleware | --> PUT /users/2
+[2026-06-08 23:10:55] | INFO     | 274eeaf2 | rbac-system.middleware | <-- PUT /users/2 401 0.0064s
+[2026-06-08 23:11:27] | INFO     | 0b65b6cd | rbac-system.middleware | --> POST /token
+[2026-06-08 23:11:27] | INFO     | -        | rbac-system | 用户登录成功：admin
+[2026-06-08 23:11:27] | INFO     | 0b65b6cd | rbac-system.middleware | <-- POST /token 200 0.0320s
+[2026-06-08 23:11:32] | INFO     | c638e058 | rbac-system.middleware | --> PUT /users/2
+[2026-06-08 23:11:32] | ERROR    | -        | rbac-system | 用户名已存在：zhangsan
+[2026-06-08 23:11:32] | INFO     | c638e058 | rbac-system.middleware | <-- PUT /users/2 400 0.0186s
+[2026-06-08 23:11:56] | INFO     | dd341805 | rbac-system.middleware | --> DELETE /users/2
+[2026-06-08 23:11:56] | INFO     | -        | rbac-system | 用户被删除：2
+[2026-06-08 23:11:56] | INFO     | dd341805 | rbac-system.middleware | <-- DELETE /users/2 200 0.0317s
+[2026-06-08 23:11:59] | INFO     | 9a3afaf0 | rbac-system.middleware | --> DELETE /users/2
+[2026-06-08 23:11:59] | ERROR    | -        | rbac-system | 用户不存在：2
+[2026-06-08 23:11:59] | INFO     | 9a3afaf0 | rbac-system.middleware | <-- DELETE /users/2 400 0.0153s
+[2026-06-08 23:12:07] | INFO     | aea74dc7 | rbac-system.middleware | --> DELETE /users/24
+[2026-06-08 23:12:07] | ERROR    | -        | rbac-system | 用户不存在：24
+[2026-06-08 23:12:07] | INFO     | aea74dc7 | rbac-system.middleware | <-- DELETE /users/24 400 0.0136s
+[2026-06-08 23:12:14] | INFO     | 2e375648 | rbac-system.middleware | --> PUT /users/24
+[2026-06-08 23:12:14] | ERROR    | -        | rbac-system | 用户不存在：24
+[2026-06-08 23:12:14] | INFO     | 2e375648 | rbac-system.middleware | <-- PUT /users/24 400 0.0210s
+[2026-06-08 23:12:23] | INFO     | f5656e6d | rbac-system.middleware | --> GET /users/
+[2026-06-08 23:12:23] | INFO     | -        | rbac-system | 列出所有用户
+[2026-06-08 23:12:23] | INFO     | f5656e6d | rbac-system.middleware | <-- GET /users/ 200 0.0104s
+[2026-06-08 23:12:34] | INFO     | 08a70825 | rbac-system.middleware | --> GET /users/1/full
+[2026-06-08 23:12:34] | ERROR    | 08a70825 | rbac-system.middleware | !!! GET /users/1/full 0.0057s | AttributeError: 'UserRepository' object has no attribute 'get_user_with_roles_and_permissions'
+[2026-06-08 23:12:34] | ERROR    | 08a70825 | rbac-system.middleware | Traceback:
+Traceback (most recent call last):
+  File "/app/core/middleware.py", line 28, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/routers/user_router.py", line 59, in get_user_full
+    return await service.get_user_full(session, user_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/service/user_service.py", line 97, in get_user_full
+    user = await self.user_repo.get_user_with_roles_and_permissions(session, user_id)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'UserRepository' object has no attribute 'get_user_with_roles_and_permissions'
+
+[2026-06-08 23:12:38] | INFO     | 7c70a042 | rbac-system.middleware | --> GET /users/1/full
+[2026-06-08 23:12:38] | ERROR    | 7c70a042 | rbac-system.middleware | !!! GET /users/1/full 0.0049s | AttributeError: 'UserRepository' object has no attribute 'get_user_with_roles_and_permissions'
+[2026-06-08 23:12:38] | ERROR    | 7c70a042 | rbac-system.middleware | Traceback:
+Traceback (most recent call last):
+  File "/app/core/middleware.py", line 28, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/routers/user_router.py", line 59, in get_user_full
+    return await service.get_user_full(session, user_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/service/user_service.py", line 97, in get_user_full
+    user = await self.user_repo.get_user_with_roles_and_permissions(session, user_id)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'UserRepository' object has no attribute 'get_user_with_roles_and_permissions'
+
+[2026-06-08 23:16:28] | INFO     | 66f922cf | rbac-system.middleware | --> GET /docs
+[2026-06-08 23:16:28] | INFO     | 66f922cf | rbac-system.middleware | <-- GET /docs 200 0.0023s
+[2026-06-08 23:16:28] | INFO     | 0cfb2acf | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 23:16:28] | INFO     | 0cfb2acf | rbac-system.middleware | <-- GET /openapi.json 200 0.0064s
+[2026-06-08 23:16:41] | INFO     | a061f24b | rbac-system.middleware | --> POST /register
+[2026-06-08 23:16:41] | INFO     | -        | rbac-system | 新用户注册：zhangsan (ID: 2)
+[2026-06-08 23:16:41] | INFO     | a061f24b | rbac-system.middleware | <-- POST /register 201 0.0214s
+[2026-06-08 23:16:51] | INFO     | 51fe562f | rbac-system.middleware | --> GET /users/2/full
+[2026-06-08 23:16:51] | ERROR    | 51fe562f | rbac-system.middleware | !!! GET /users/2/full 0.0045s | AttributeError: 'UserRepository' object has no attribute 'get_user_with_roles_and_permissions'
+[2026-06-08 23:16:51] | ERROR    | 51fe562f | rbac-system.middleware | Traceback:
+Traceback (most recent call last):
+  File "/app/core/middleware.py", line 28, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/routers/user_router.py", line 59, in get_user_full
+    return await service.get_user_full(session, user_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/service/user_service.py", line 97, in get_user_full
+    user = await self.user_repo.get_user_with_roles_and_permissions(session, user_id)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'UserRepository' object has no attribute 'get_user_with_roles_and_permissions'
+
+[2026-06-08 23:24:24] | INFO     | 13fd57ff | rbac-system.middleware | --> POST /yun/v1/members/
+[2026-06-08 23:24:24] | INFO     | 13fd57ff | rbac-system.middleware | <-- POST /yun/v1/members/ 201 0.0275s
+[2026-06-08 23:24:28] | INFO     | 679baa68 | rbac-system.middleware | --> POST /yun/v1/members/
+[2026-06-08 23:24:28] | INFO     | 679baa68 | rbac-system.middleware | <-- POST /yun/v1/members/ 400 0.0090s
+[2026-06-08 23:24:43] | INFO     | 1e83274f | rbac-system.middleware | --> GET /yun/v1/members/
+[2026-06-08 23:24:43] | INFO     | 1e83274f | rbac-system.middleware | <-- GET /yun/v1/members/ 200 0.0122s
+[2026-06-08 23:24:54] | INFO     | 036588a8 | rbac-system.middleware | --> GET /yun/v1/members/1
+[2026-06-08 23:24:54] | ERROR    | 036588a8 | rbac-system.middleware | !!! GET /yun/v1/members/1 0.0042s | AttributeError: 'MemberService' object has no attribute 'get_member'
+[2026-06-08 23:24:54] | ERROR    | 036588a8 | rbac-system.middleware | Traceback:
+Traceback (most recent call last):
+  File "/app/core/middleware.py", line 28, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/routers/member_router.py", line 29, in get_member
+    return await service.get_member(session, member_id)
+                 ^^^^^^^^^^^^^^^^^^
+AttributeError: 'MemberService' object has no attribute 'get_member'
+
+[2026-06-08 23:30:21] | INFO     | 089fe190 | rbac-system.middleware | --> GET /docs
+[2026-06-08 23:30:21] | INFO     | 089fe190 | rbac-system.middleware | <-- GET /docs 200 0.0023s
+[2026-06-08 23:30:21] | INFO     | e459a178 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 23:30:21] | INFO     | e459a178 | rbac-system.middleware | <-- GET /openapi.json 200 0.0036s
+[2026-06-08 23:30:28] | INFO     | 5147df1d | rbac-system.middleware | --> POST /yun/v1/members/
+[2026-06-08 23:30:28] | INFO     | 5147df1d | rbac-system.middleware | <-- POST /yun/v1/members/ 400 0.0083s
+[2026-06-08 23:30:43] | INFO     | 588b1121 | rbac-system.middleware | --> GET /yun/v1/members/1
+[2026-06-08 23:30:43] | ERROR    | 588b1121 | rbac-system.middleware | !!! GET /yun/v1/members/1 0.0042s | AttributeError: 'MemberService' object has no attribute 'get_member'
+[2026-06-08 23:30:43] | ERROR    | 588b1121 | rbac-system.middleware | Traceback:
+Traceback (most recent call last):
+  File "/app/core/middleware.py", line 28, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/routers/member_router.py", line 29, in get_member
+    return await service.get_member(session, member_id)
+                 ^^^^^^^^^^^^^^^^^^
+AttributeError: 'MemberService' object has no attribute 'get_member'
+
+[2026-06-08 23:34:10] | INFO     | 8147f6d1 | rbac-system.middleware | --> GET /docs
+[2026-06-08 23:34:10] | INFO     | 8147f6d1 | rbac-system.middleware | <-- GET /docs 200 0.0024s
+[2026-06-08 23:34:10] | INFO     | 3eb8e648 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 23:34:10] | INFO     | 3eb8e648 | rbac-system.middleware | <-- GET /openapi.json 200 0.0037s
+[2026-06-08 23:34:19] | INFO     | 5d9dea7d | rbac-system.middleware | --> GET /yun/v1/members/1
+[2026-06-08 23:34:19] | ERROR    | 5d9dea7d | rbac-system.middleware | !!! GET /yun/v1/members/1 0.0048s | AttributeError: 'MemberService' object has no attribute 'get_member'
+[2026-06-08 23:34:19] | ERROR    | 5d9dea7d | rbac-system.middleware | Traceback:
+Traceback (most recent call last):
+  File "/app/core/middleware.py", line 28, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/routers/member_router.py", line 29, in get_member
+    return await service.get_member(session, member_id)
+                 ^^^^^^^^^^^^^^^^^^
+AttributeError: 'MemberService' object has no attribute 'get_member'
+
+[2026-06-08 23:36:18] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-08 23:36:20] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 23:36:20] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-08 23:36:20] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-08 23:36:20] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-08 23:36:24] | INFO     | 339ac827 | rbac-system.middleware | --> GET /docs
+[2026-06-08 23:36:24] | INFO     | 339ac827 | rbac-system.middleware | <-- GET /docs 200 0.0021s
+[2026-06-08 23:36:25] | INFO     | cf71aac5 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 23:36:25] | INFO     | cf71aac5 | rbac-system.middleware | <-- GET /openapi.json 200 0.0630s
+[2026-06-08 23:36:32] | INFO     | 23d31bb5 | rbac-system.middleware | --> POST /yun/v1/members/
+[2026-06-08 23:36:32] | INFO     | 23d31bb5 | rbac-system.middleware | <-- POST /yun/v1/members/ 201 0.0377s
+[2026-06-08 23:36:45] | INFO     | 1fce2359 | rbac-system.middleware | --> GET /yun/v1/members/1
+[2026-06-08 23:36:45] | INFO     | 1fce2359 | rbac-system.middleware | <-- GET /yun/v1/members/1 200 0.0121s
+[2026-06-08 23:36:54] | INFO     | 3934b598 | rbac-system.middleware | --> GET /yun/v1/members/12
+[2026-06-08 23:36:54] | INFO     | 3934b598 | rbac-system.middleware | <-- GET /yun/v1/members/12 400 0.0099s
+[2026-06-08 23:36:57] | INFO     | e780046c | rbac-system.middleware | --> GET /yun/v1/members/12
+[2026-06-08 23:36:57] | INFO     | e780046c | rbac-system.middleware | <-- GET /yun/v1/members/12 400 0.0098s
+[2026-06-08 23:37:23] | INFO     | ef8fd715 | rbac-system.middleware | --> PUT /yun/v1/members/1
+[2026-06-08 23:37:23] | INFO     | ef8fd715 | rbac-system.middleware | <-- PUT /yun/v1/members/1 200 0.0287s
+[2026-06-08 23:37:34] | INFO     | 11ca992a | rbac-system.middleware | --> PUT /yun/v1/members/15
+[2026-06-08 23:37:34] | ERROR    | 11ca992a | rbac-system.middleware | !!! PUT /yun/v1/members/15 0.0108s | ValueError: 会员不存在
+[2026-06-08 23:37:34] | ERROR    | 11ca992a | rbac-system.middleware | Traceback:
+Traceback (most recent call last):
+  File "/app/core/middleware.py", line 28, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/routers/member_router.py", line 54, in update_member
+    result = await service.update_member(session, member_id, data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/service/member_service.py", line 49, in update_member
+    raise ValueError("会员不存在")
+ValueError: 会员不存在
+
+[2026-06-08 23:41:59] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-08 23:42:02] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-08 23:42:02] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-08 23:42:02] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-08 23:42:02] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-08 23:42:07] | INFO     | 86dca383 | rbac-system.middleware | --> GET /docs
+[2026-06-08 23:42:07] | INFO     | 86dca383 | rbac-system.middleware | <-- GET /docs 200 0.0023s
+[2026-06-08 23:42:07] | INFO     | 1c9a9c41 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-08 23:42:07] | INFO     | 1c9a9c41 | rbac-system.middleware | <-- GET /openapi.json 200 0.0784s
+[2026-06-08 23:47:07] | INFO     | dfeeb268 | rbac-system.middleware | --> POST /yun/v1/members/
+[2026-06-08 23:47:07] | INFO     | dfeeb268 | rbac-system.middleware | <-- POST /yun/v1/members/ 201 0.0428s
+[2026-06-08 23:47:17] | INFO     | edba7fc7 | rbac-system.middleware | --> POST /yun/v1/members/
+[2026-06-08 23:47:17] | INFO     | edba7fc7 | rbac-system.middleware | <-- POST /yun/v1/members/ 400 0.0139s
+[2026-06-08 23:47:30] | INFO     | 76ef453d | rbac-system.middleware | --> GET /yun/v1/members/1
+[2026-06-08 23:47:30] | INFO     | 76ef453d | rbac-system.middleware | <-- GET /yun/v1/members/1 200 0.0109s
+[2026-06-08 23:47:36] | INFO     | ade08f21 | rbac-system.middleware | --> GET /yun/v1/members/15
+[2026-06-08 23:47:36] | INFO     | ade08f21 | rbac-system.middleware | <-- GET /yun/v1/members/15 400 0.0104s
+[2026-06-08 23:48:30] | INFO     | 5021eb16 | rbac-system.middleware | --> PUT /yun/v1/members/1
+[2026-06-08 23:48:30] | INFO     | 5021eb16 | rbac-system.middleware | <-- PUT /yun/v1/members/1 200 0.0312s
+[2026-06-08 23:48:39] | INFO     | db042dba | rbac-system.middleware | --> PUT /yun/v1/members/17
+[2026-06-08 23:48:39] | INFO     | db042dba | rbac-system.middleware | <-- PUT /yun/v1/members/17 400 0.0128s
+[2026-06-08 23:48:51] | INFO     | 1f1f2207 | rbac-system.middleware | --> DELETE /yun/v1/members/1
+[2026-06-08 23:48:51] | INFO     | 1f1f2207 | rbac-system.middleware | <-- DELETE /yun/v1/members/1 200 0.0266s
+[2026-06-08 23:48:58] | INFO     | b403bf65 | rbac-system.middleware | --> DELETE /yun/v1/members/19
+[2026-06-08 23:48:58] | ERROR    | b403bf65 | rbac-system.middleware | !!! DELETE /yun/v1/members/19 0.0092s | ValueError: 会员不存在
+[2026-06-08 23:48:58] | ERROR    | b403bf65 | rbac-system.middleware | Traceback:
+Traceback (most recent call last):
+  File "/app/core/middleware.py", line 28, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/routers/member_router.py", line 66, in delete_member
+    result = await service.delete_member(session, member_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/service/member_service.py", line 63, in delete_member
+    raise ValueError("会员不存在")
+ValueError: 会员不存在
+
+[2026-06-09 00:01:20] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-09 00:05:04] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-09 00:05:04] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-09 00:05:04] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-09 00:05:04] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-09 00:05:11] | INFO     | 00189fd6 | rbac-system.middleware | --> GET /docs
+[2026-06-09 00:05:11] | INFO     | 00189fd6 | rbac-system.middleware | <-- GET /docs 200 0.0022s
+[2026-06-09 00:05:11] | INFO     | 88ace842 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-09 00:05:11] | INFO     | 88ace842 | rbac-system.middleware | <-- GET /openapi.json 200 0.0515s
+[2026-06-09 00:05:19] | INFO     | af94b6c9 | rbac-system.middleware | --> POST /yun/v1/members/
+[2026-06-09 00:05:19] | INFO     | af94b6c9 | rbac-system.middleware | <-- POST /yun/v1/members/ 201 0.0368s
+[2026-06-09 00:05:31] | INFO     | 230df0e6 | rbac-system.middleware | --> DELETE /yun/v1/members/1
+[2026-06-09 00:05:31] | INFO     | 230df0e6 | rbac-system.middleware | <-- DELETE /yun/v1/members/1 200 0.0340s
+[2026-06-09 00:05:36] | INFO     | c032b4e7 | rbac-system.middleware | --> DELETE /yun/v1/members/13
+[2026-06-09 00:05:36] | INFO     | c032b4e7 | rbac-system.middleware | <-- DELETE /yun/v1/members/13 400 0.0098s
+[2026-06-09 00:05:57] | INFO     | 430cc6db | rbac-system.middleware | --> POST /yun/v1/token
+[2026-06-09 00:05:57] | INFO     | -        | rbac-system | 用户登录成功：admin
+[2026-06-09 00:05:57] | INFO     | 430cc6db | rbac-system.middleware | <-- POST /yun/v1/token 200 0.0254s
+[2026-06-09 00:44:33] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-09 00:44:35] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-09 00:44:35] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-09 00:44:35] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-09 00:44:35] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-09 00:44:37] | INFO     | 5eb79545 | rbac-system.middleware | --> GET /docs
+[2026-06-09 00:44:37] | INFO     | 5eb79545 | rbac-system.middleware | <-- GET /docs 200 0.0022s
+[2026-06-09 00:44:38] | INFO     | 70ee2a9f | rbac-system.middleware | --> GET /openapi.json
+[2026-06-09 00:44:38] | INFO     | 70ee2a9f | rbac-system.middleware | <-- GET /openapi.json 200 0.0825s
+[2026-06-09 00:49:15] | INFO     | 5de9aff1 | rbac-system.middleware | --> POST /yun/v1/products/
+[2026-06-09 00:49:15] | INFO     | 5de9aff1 | rbac-system.middleware | <-- POST /yun/v1/products/ 201 0.0466s
+[2026-06-09 00:49:23] | INFO     | 49b7b391 | rbac-system.middleware | --> POST /yun/v1/products/
+[2026-06-09 00:49:23] | INFO     | 49b7b391 | rbac-system.middleware | <-- POST /yun/v1/products/ 400 0.0124s
+[2026-06-09 00:49:31] | INFO     | b9a7d378 | rbac-system.middleware | --> GET /yun/v1/products/
+[2026-06-09 00:49:31] | INFO     | b9a7d378 | rbac-system.middleware | <-- GET /yun/v1/products/ 200 0.0094s
+[2026-06-09 00:49:47] | INFO     | 003b79a7 | rbac-system.middleware | --> GET /yun/v1/products/1
+[2026-06-09 00:49:48] | INFO     | 003b79a7 | rbac-system.middleware | <-- GET /yun/v1/products/1 200 0.0113s
+[2026-06-09 00:49:51] | INFO     | c788a120 | rbac-system.middleware | --> GET /yun/v1/products/12
+[2026-06-09 00:49:51] | INFO     | c788a120 | rbac-system.middleware | <-- GET /yun/v1/products/12 404 0.0086s
+[2026-06-09 00:50:13] | INFO     | e15e7cf5 | rbac-system.middleware | --> PUT /yun/v1/products/1
+[2026-06-09 00:50:13] | INFO     | e15e7cf5 | rbac-system.middleware | <-- PUT /yun/v1/products/1 200 0.0280s
+[2026-06-09 00:50:20] | INFO     | 21132544 | rbac-system.middleware | --> PUT /yun/v1/products/13
+[2026-06-09 00:50:20] | INFO     | 21132544 | rbac-system.middleware | <-- PUT /yun/v1/products/13 400 0.0108s
+[2026-06-09 00:50:28] | INFO     | 2296c56f | rbac-system.middleware | --> PUT /yun/v1/products/1
+[2026-06-09 00:50:28] | INFO     | 2296c56f | rbac-system.middleware | <-- PUT /yun/v1/products/1 200 0.0146s
+[2026-06-09 00:50:46] | INFO     | 17ca8eb5 | rbac-system.middleware | --> POST /yun/v1/products/
+[2026-06-09 00:50:46] | INFO     | 17ca8eb5 | rbac-system.middleware | <-- POST /yun/v1/products/ 201 0.0225s
+[2026-06-09 00:50:57] | INFO     | 862cccb4 | rbac-system.middleware | --> PUT /yun/v1/products/2
+[2026-06-09 00:50:57] | INFO     | 862cccb4 | rbac-system.middleware | <-- PUT /yun/v1/products/2 200 0.0239s
+[2026-06-09 00:51:09] | INFO     | b39257e7 | rbac-system.middleware | --> PUT /yun/v1/products/1
+[2026-06-09 00:51:09] | INFO     | b39257e7 | rbac-system.middleware | <-- PUT /yun/v1/products/1 200 0.0135s
+[2026-06-09 00:51:40] | INFO     | 9a73e981 | rbac-system.middleware | --> GET /yun/v1/products/
+[2026-06-09 00:51:40] | INFO     | 9a73e981 | rbac-system.middleware | <-- GET /yun/v1/products/ 200 0.0081s
+[2026-06-09 00:53:30] | INFO     | 3f997ea8 | rbac-system.middleware | --> DELETE /yun/v1/products/1
+[2026-06-09 00:53:30] | INFO     | 3f997ea8 | rbac-system.middleware | <-- DELETE /yun/v1/products/1 200 0.0265s
+[2026-06-09 00:53:34] | INFO     | 8be0d90d | rbac-system.middleware | --> DELETE /yun/v1/products/12
+[2026-06-09 00:53:34] | INFO     | 8be0d90d | rbac-system.middleware | <-- DELETE /yun/v1/products/12 400 0.0098s
+[2026-06-09 00:54:04] | INFO     | f413476d | rbac-system.middleware | --> POST /yun/v1/transactions/
+[2026-06-09 00:54:04] | INFO     | f413476d | rbac-system.middleware | <-- POST /yun/v1/transactions/ 400 0.0167s
+[2026-06-09 00:54:15] | INFO     | 970c52a7 | rbac-system.middleware | --> POST /yun/v1/transactions/
+[2026-06-09 00:54:15] | INFO     | 970c52a7 | rbac-system.middleware | <-- POST /yun/v1/transactions/ 400 0.0075s
+[2026-06-09 00:54:41] | INFO     | 4bbf54cf | rbac-system.middleware | --> POST /yun/v1/register
+[2026-06-09 00:54:41] | INFO     | -        | rbac-system | 新用户注册：zhangsan (ID: 2)
+[2026-06-09 00:54:41] | INFO     | 4bbf54cf | rbac-system.middleware | <-- POST /yun/v1/register 201 0.0288s
+[2026-06-09 00:54:53] | INFO     | cb84afb3 | rbac-system.middleware | --> POST /yun/v1/members/
+[2026-06-09 00:54:53] | INFO     | cb84afb3 | rbac-system.middleware | <-- POST /yun/v1/members/ 201 0.0325s
+[2026-06-09 00:55:04] | INFO     | d706fcff | rbac-system.middleware | --> POST /yun/v1/transactions/
+[2026-06-09 00:55:04] | INFO     | d706fcff | rbac-system.middleware | <-- POST /yun/v1/transactions/ 201 0.0280s
+[2026-06-09 00:55:11] | INFO     | af03f264 | rbac-system.middleware | --> POST /yun/v1/transactions/
+[2026-06-09 00:55:11] | INFO     | af03f264 | rbac-system.middleware | <-- POST /yun/v1/transactions/ 201 0.0196s
+[2026-06-09 00:55:22] | INFO     | ff3da1c4 | rbac-system.middleware | --> GET /yun/v1/transactions/
+[2026-06-09 00:55:22] | INFO     | ff3da1c4 | rbac-system.middleware | <-- GET /yun/v1/transactions/ 200 0.0102s
+[2026-06-09 00:55:36] | INFO     | 1d479590 | rbac-system.middleware | --> GET /yun/v1/transactions/1
+[2026-06-09 00:55:36] | INFO     | 1d479590 | rbac-system.middleware | <-- GET /yun/v1/transactions/1 200 0.0103s
+[2026-06-09 00:55:44] | INFO     | 03274902 | rbac-system.middleware | --> GET /yun/v1/transactions/14
+[2026-06-09 00:55:44] | INFO     | 03274902 | rbac-system.middleware | <-- GET /yun/v1/transactions/14 404 0.0090s
+[2026-06-09 00:55:54] | INFO     | 240b3fd4 | rbac-system.middleware | --> DELETE /yun/v1/transactions/2
+[2026-06-09 00:55:54] | INFO     | 240b3fd4 | rbac-system.middleware | <-- DELETE /yun/v1/transactions/2 200 0.0256s
+[2026-06-09 00:55:57] | INFO     | ecb27870 | rbac-system.middleware | --> DELETE /yun/v1/transactions/22
+[2026-06-09 00:55:57] | INFO     | ecb27870 | rbac-system.middleware | <-- DELETE /yun/v1/transactions/22 400 0.0101s
+[2026-06-09 01:01:21] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-09 01:01:24] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-09 01:01:24] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-09 01:01:24] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-09 01:01:24] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-09 01:01:35] | INFO     | b574edc8 | rbac-system.middleware | --> GET /docs
+[2026-06-09 01:01:35] | INFO     | b574edc8 | rbac-system.middleware | <-- GET /docs 200 0.0023s
+[2026-06-09 01:01:35] | INFO     | efc0521b | rbac-system.middleware | --> GET /openapi.json
+[2026-06-09 01:01:35] | INFO     | efc0521b | rbac-system.middleware | <-- GET /openapi.json 200 0.0784s
+[2026-06-09 01:03:19] | INFO     | eece1bd2 | rbac-system.middleware | --> POST /yun/v1/members/
+[2026-06-09 01:03:19] | INFO     | eece1bd2 | rbac-system.middleware | <-- POST /yun/v1/members/ 201 0.0433s
+[2026-06-09 01:03:23] | INFO     | 7aa4b4ea | rbac-system.middleware | --> POST /yun/v1/members/
+[2026-06-09 01:03:23] | INFO     | 7aa4b4ea | rbac-system.middleware | <-- POST /yun/v1/members/ 400 0.0129s
+[2026-06-09 01:03:32] | INFO     | 68df92ae | rbac-system.middleware | --> POST /yun/v1/members/
+[2026-06-09 01:03:32] | INFO     | 68df92ae | rbac-system.middleware | <-- POST /yun/v1/members/ 201 0.0221s
+[2026-06-09 01:04:02] | INFO     | d1f587cb | rbac-system.middleware | --> PUT /yun/v1/members/2
+[2026-06-09 01:04:02] | INFO     | d1f587cb | rbac-system.middleware | <-- PUT /yun/v1/members/2 200 0.0308s
+[2026-06-09 01:04:11] | INFO     | afc8317c | rbac-system.middleware | --> PUT /yun/v1/members/1
+[2026-06-09 01:04:11] | INFO     | afc8317c | rbac-system.middleware | <-- PUT /yun/v1/members/1 400 0.0108s
+[2026-06-09 01:04:30] | INFO     | ab3ffca3 | rbac-system.middleware | --> POST /yun/v1/products/
+[2026-06-09 01:04:30] | INFO     | ab3ffca3 | rbac-system.middleware | <-- POST /yun/v1/products/ 201 0.0258s
+[2026-06-09 01:04:36] | INFO     | 0feea99b | rbac-system.middleware | --> POST /yun/v1/products/
+[2026-06-09 01:04:37] | INFO     | 0feea99b | rbac-system.middleware | <-- POST /yun/v1/products/ 201 0.0243s
+[2026-06-09 01:04:53] | INFO     | 83019ff5 | rbac-system.middleware | --> PUT /yun/v1/products/2
+[2026-06-09 01:04:54] | INFO     | 83019ff5 | rbac-system.middleware | <-- PUT /yun/v1/products/2 200 0.0249s
+[2026-06-09 01:05:00] | INFO     | 5bc840a8 | rbac-system.middleware | --> PUT /yun/v1/products/1
+[2026-06-09 01:05:00] | INFO     | 5bc840a8 | rbac-system.middleware | <-- PUT /yun/v1/products/1 400 0.0111s
+[2026-06-09 01:45:19] | INFO     | -        | rbac-system | 👋 星河已关闭
+[2026-06-09 01:45:21] | INFO     | -        | rbac-system | 系统启动中...
+[2026-06-09 01:45:21] | INFO     | -        | rbac-system | ⏰ 定时任务调度器已启动
+[2026-06-09 01:45:21] | INFO     | -        | rbac-system | 🌟 星河 + 定时任务已启动
+[2026-06-09 01:45:21] | INFO     | -        | rbac-system | 系统启动完成
+[2026-06-09 01:45:34] | INFO     | 92e992d1 | rbac-system.middleware | --> GET /docs
+[2026-06-09 01:45:34] | INFO     | 92e992d1 | rbac-system.middleware | <-- GET /docs 200 0.0021s
+[2026-06-09 01:45:34] | INFO     | 460a7262 | rbac-system.middleware | --> GET /openapi.json
+[2026-06-09 01:45:34] | INFO     | 460a7262 | rbac-system.middleware | <-- GET /openapi.json 200 0.0691s
+[2026-06-09 02:00:00] | INFO     | -        | rbac-system | 🧠 [定时任务] 开始分析用户画像...
+[2026-06-09 02:00:00] | INFO     | -        | rbac-system | ✅ [定时任务] 用户画像分析完成

@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+sqlmodel
+aiosqlite
+pydantic-settings
+python-jose[cryptography]
+python-multipart
+pika
+alembic
+sentry-sdk
+apscheduler

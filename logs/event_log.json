@@ -1,0 +1,28 @@
+[
+  {
+    "event_id": "b9b1a03e-340f-43bf-955c-37d2aa372cfd",
+    "event_type": "MemberCreatedEvent",
+    "data": {
+      "event_id": "b9b1a03e-340f-43bf-955c-37d2aa372cfd",
+      "timestamp": "2026-06-09T01:03:19.524727",
+      "member_id": 1,
+      "name": "张三",
+      "phone": "13800138000"
+    },
+    "timestamp": "2026-06-09T01:03:19.524792",
+    "status": "pending"
+  },
+  {
+    "event_id": "3173517f-47ff-482f-87bf-8d61c5e38ee3",
+    "event_type": "MemberCreatedEvent",
+    "data": {
+      "event_id": "3173517f-47ff-482f-87bf-8d61c5e38ee3",
+      "timestamp": "2026-06-09T01:03:32.744595",
+      "member_id": 2,
+      "name": "张三",
+      "phone": "1380018000"
+    },
+    "timestamp": "2026-06-09T01:03:32.744627",
+    "status": "pending"
+  }
+]
